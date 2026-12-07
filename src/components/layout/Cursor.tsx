@@ -9,6 +9,8 @@ type Mode = "default" | "link" | "label" | "text";
 
 const INTERACTIVE = "a, button, [role='button'], [role='tab'], summary, label";
 const TEXT_FIELDS = "input, textarea, select";
+/** Elements that carry a label for the cursor. The page itself (<html>) is excluded: it uses data-cursor="on" as a switch. */
+const LABELLED = "[data-cursor]:not(html)";
 
 /**
  * Cursor for mouse devices only: a small crisp dot and a thin ring that trails
@@ -52,7 +54,7 @@ export function Cursor() {
         setLabel("");
         return;
       }
-      const labelled = element.closest<HTMLElement>("[data-cursor]");
+      const labelled = element.closest<HTMLElement>(LABELLED);
       if (labelled) {
         const text = labelled.dataset.cursor ?? "";
         setMode(text ? "label" : "link");
