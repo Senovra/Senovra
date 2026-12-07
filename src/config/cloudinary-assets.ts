@@ -29,14 +29,14 @@ const emptyGallery = (label: string): ProjectMedia["gallery"] => [
 
 export const assets: AssetLibrary = {
   /* ---------------- BRAND ---------------- */
-  logoFullTransparent: { src: "", alt: "Senovra" },
-  logoFullNavy: { src: "", alt: "Senovra" },
+  logoFullTransparent: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1792555517/Senovra_Official_Logo_Transparent_Background.png", alt: "Senovra" },
+  logoFullNavy: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796498815/Senovra_Logo_Official.png", alt: "Senovra" },
   logoGlobe: {
     src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796498815/Senovra_Logo_Only.png",
     alt: "Senovra globe mark",
   },
   // Optional 1200x630 image used when the site is shared on social media.
-  social: { src: "", alt: "Senovra: Your Vision. Perfected." },
+  social: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796498815/Senovra_Logo_Official.png", alt: "Senovra: Your Vision. Perfected." },
 
   /* ---------------- PROJECTS ---------------- */
   projects: {
@@ -55,29 +55,29 @@ export const assets: AssetLibrary = {
 
     "duty-free-store": {
       // Dense dashboard: zoomed in so the figures are readable.
-      cover: { src: "", alt: "Duty Free Store point-of-sale dashboard", focus: "north_west", zoom: 1.35 },
+      cover: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796368657/DutyFree.jpg", alt: "Duty Free Store point-of-sale dashboard", focus: "north_west", zoom: 1.35 },
       gallery: emptyGallery("Duty Free Store"),
       video: { src: "", poster: "", alt: "Duty Free Store system walkthrough" },
     },
 
     // Restricted: homepage image only. Do not add a gallery or video.
     offscript: {
-      cover: { src: "", alt: "Offscript website homepage", focus: "center", zoom: 1.1 },
+      cover: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796368615/Offscript.png", alt: "Offscript website homepage", focus: "center", zoom: 1.1 },
       gallery: [],
     },
 
     "salon-zen": {
-      cover: { src: "", alt: "Salon Zen website homepage", focus: "north", zoom: 1.1 },
+      cover: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796368615/SalonZen.png", alt: "Salon Zen website homepage", focus: "north", zoom: 1.1 },
       gallery: [],
     },
 
     eatsafe: {
-      cover: { src: "", alt: "EatSafe website homepage", focus: "north", zoom: 1.15 },
+      cover: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796368615/EatSafe.png", alt: "EatSafe website homepage", focus: "north", zoom: 1.15 },
       gallery: [],
     },
 
     safesure: {
-      cover: { src: "", alt: "SafeSure application screens", focus: "center", zoom: 1 },
+      cover: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796368615/SafeSure.png", alt: "SafeSure application screens", focus: "center", zoom: 1 },
       gallery: [],
     },
   },
