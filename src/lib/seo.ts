@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import { assets } from "@/config/cloudinary-assets";
+import { FAVICON_SRC } from "@/config/favicon";
 import { MAINTENANCE_MODE } from "@/config/maintenance";
 import { siteConfig } from "@/config/site";
 import { hasAsset, imageUrl } from "@/lib/cloudinary";
 import { absoluteUrl } from "@/lib/utils";
 
-const NAVY = "rgb:050816";
+const NAVY = "rgb:080a2a";
 
-/** Browser-tab / home-screen icon, built from the Cloudinary globe. */
+/** The image used for the browser-tab icon: the favicon slot, else the globe logo. */
+function faviconSource(): string {
+  return hasAsset(FAVICON_SRC) ? FAVICON_SRC : assets.logoGlobe.src;
+}
+
+/** Browser-tab / home-screen icon, made square from the favicon image. */
 export function iconUrl(size: number, solid = false): string {
-  if (!hasAsset(assets.logoGlobe.src)) return "";
-  return imageUrl(assets.logoGlobe.src, {
+  const source = faviconSource();
+  if (!hasAsset(source)) return "";
+  return imageUrl(source, {
     width: size,
     height: size,
     crop: "pad",
@@ -26,22 +33,38 @@ export interface SocialImage {
   alt: string;
 }
 
-/** 1200x630 sharing image: the social slot, else the navy logo, else none. */
+/**
+ * Picks the first available image for link previews, in this order:
+ * the social slot, the navy logo, the transparent logo, the globe.
+ * Images with their own background are padded using their edge colour;
+ * transparent ones are placed on navy.
+ */
+function socialSource(): { src: string; alt: string; opaque: boolean } | null {
+  const candidates = [
+    { slot: assets.social, opaque: true },
+    { slot: assets.logoFullNavy, opaque: true },
+    { slot: assets.logoFullTransparent, opaque: false },
+    { slot: assets.logoGlobe, opaque: false },
+  ];
+  const found = candidates.find((candidate) => hasAsset(candidate.slot.src));
+  return found ? { src: found.slot.src, alt: found.slot.alt, opaque: found.opaque } : null;
+}
+
+/** 1200x630 sharing image. The whole picture always fits: nothing is cropped or zoomed. */
 export function socialImage(): SocialImage | null {
-  const useSocial = hasAsset(assets.social.src);
-  const slot = useSocial ? assets.social : hasAsset(assets.logoFullNavy.src) ? assets.logoFullNavy : null;
-  if (!slot) return null;
+  const source = socialSource();
+  if (!source) return null;
   return {
-    url: imageUrl(slot.src, {
+    url: imageUrl(source.src, {
       width: 1200,
       height: 630,
-      crop: useSocial ? "fill" : "pad",
+      crop: "pad",
       format: "jpg",
-      background: NAVY,
+      background: source.opaque ? "auto:border" : NAVY,
     }),
     width: 1200,
     height: 630,
-    alt: slot.alt,
+    alt: source.alt,
   };
 }
 
@@ -61,7 +84,7 @@ function robotsRule(noIndex = false): Metadata["robots"] {
 }
 
 function buildIcons(): Metadata["icons"] {
-  if (!hasAsset(assets.logoGlobe.src)) return undefined;
+  if (!hasAsset(faviconSource())) return undefined;
   return {
     icon: [
       { url: iconUrl(32), sizes: "32x32", type: "image/png" },
