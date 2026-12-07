@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Video unavailable">
+  <rect width="1600" height="900" fill="#0a1024"/>
+  <circle cx="800" cy="450" r="90" fill="none" stroke="#3cc8f0" stroke-width="2"/>
+  <path d="M770 400l80 50-80 50z" fill="#3cc8f0"/>
+  <text x="800" y="640" fill="#8d96b4" font-family="monospace" font-size="26" letter-spacing="4" text-anchor="middle">VIDEO UNAVAILABLE</text>
+</svg>

@@ -1,26 +1,509 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ------------------------------------------------------------------
+   SENOVRA DESIGN TOKENS
+   Deep indigo-navy base, warm gold and rose, violet, with teal and sky as accents.
+------------------------------------------------------------------- */
+@theme {
+  --color-ink: #080a2a;
+  --color-ink-2: #0e1040;
+  --color-ink-3: #171a54;
+  --color-paper: #f3f0f7;
+  --color-mute: #a3a3c9;
+  --color-line: rgb(196 190 255 / 0.14);
+  --color-line-strong: rgb(196 190 255 / 0.3);
+  --color-accent: #f2b872;
+  --color-gold: #f5c27a;
+  --color-rose: #f39bb3;
+  --color-iris: #a78bfa;
+  --color-teal: #5fd4c0;
+  --color-sky: #7dbefa;
+  --color-blue: #5b8def;
+  --color-status-live: #5be3a4;
+  --color-status-build: #f5b84a;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--font-marcellus), "Trajan Pro", Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Pointer position inside a glass card. Registered so the glow can glide smoothly. */
+@property --sx {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --sy {
+  syntax: "<length-percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+:root {
+  --header-h: 4.5rem;
+  --page-gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+  /* Colour of the current section (space-separated RGB) and its partner colour. */
+  --tone: 167 139 250;
+  --tone-2: 244 160 190;
+  --hex: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0l13 7.5v15L13 30 0 22.5v-15zM13 30v15' fill='none' stroke='%23cfc6ff' stroke-width='1'/%3E%3C/svg%3E");
+  --hex-warm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='45' viewBox='0 0 26 45'%3E%3Cpath d='M13 0l13 7.5v15L13 30 0 22.5v-15zM13 30v15' fill='none' stroke='%23f2b872' stroke-width='1'/%3E%3C/svg%3E");
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+/* Section colours. Add one of these classes to a section to pick its colour. */
+.tone-gold {
+  --tone: 242 184 114;
+  --tone-2: 244 140 160;
+}
+.tone-rose {
+  --tone: 244 140 160;
+  --tone-2: 242 184 114;
+}
+.tone-violet {
+  --tone: 167 139 250;
+  --tone-2: 244 160 190;
+}
+.tone-teal {
+  --tone: 94 212 192;
+  --tone-2: 167 139 250;
+}
+.tone-sky {
+  --tone: 125 190 250;
+  --tone-2: 167 139 250;
+}
+
+/* Automatic colour rhythm: each top-level section on a page takes the next colour. */
+:where(main > section:nth-of-type(5n + 1)) {
+  --tone: 167 139 250;
+  --tone-2: 244 160 190;
+}
+:where(main > section:nth-of-type(5n + 2)) {
+  --tone: 242 184 114;
+  --tone-2: 244 140 160;
+}
+:where(main > section:nth-of-type(5n + 3)) {
+  --tone: 94 212 192;
+  --tone-2: 167 139 250;
+}
+:where(main > section:nth-of-type(5n + 4)) {
+  --tone: 244 140 160;
+  --tone-2: 242 184 114;
+}
+:where(main > section:nth-of-type(5n + 5)) {
+  --tone: 125 190 250;
+  --tone-2: 167 139 250;
+}
+
+/* ------------------------------------------------------------------
+   BASE
+------------------------------------------------------------------- */
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) var(--color-ink);
+  }
+
+  body {
+    min-height: 100svh;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ------------------------------------------------------------------
+   TYPE SCALE
+------------------------------------------------------------------- */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5.6vw, 5.2rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: clamp(2.05rem, 4.1vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 500;
+}
+
+@utility display-md {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.8vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+}
+
+@utility display-sm {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+@utility lead {
+  font-size: clamp(1rem, 1.15vw, 1.18rem);
+  line-height: 1.7;
+  color: color-mix(in oklab, var(--color-paper) 72%, transparent);
+}
+
+@utility meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* Gradient text in the current section's colours. */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, rgb(var(--tone)) 0%, rgb(var(--tone-2)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* The fixed brand gradient: gold, rose, violet. */
+@utility text-gradient-brand {
+  background-image: linear-gradient(100deg, #f5c27a 0%, #f39bb3 52%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ------------------------------------------------------------------
+   LAYOUT + SURFACES
+------------------------------------------------------------------- */
+@utility container-wide {
+  width: 100%;
+  max-width: 96rem;
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+
+@utility hex-lattice {
+  background-image: var(--hex);
+  background-size: 52px 90px;
+}
+
+@utility hex-lattice-warm {
+  background-image: var(--hex-warm);
+  background-size: 52px 90px;
+}
+
+@utility guides {
+  background-image: var(--hex);
+  background-size: 52px 90px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 0%, transparent 78%);
+}
+
+@utility noise {
+  background-image: var(--noise);
+  background-size: 160px 160px;
+}
+
+@utility glass {
+  background: linear-gradient(150deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03));
+  border: 1px solid rgb(255 255 255 / 0.12);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 24px 48px -28px rgb(0 0 0 / 0.6);
+}
+
+@utility glass-strong {
+  background: linear-gradient(150deg, rgb(170 150 255 / 0.15), rgb(14 16 64 / 0.55));
+  border: 1px solid rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(26px) saturate(160%);
+  backdrop-filter: blur(26px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 40px 80px -40px rgb(0 0 0 / 0.7),
+    0 0 80px -40px rgb(var(--tone) / 0.35);
+}
+
+@utility gradient-border {
+  position: relative;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, rgb(242 184 114 / 0.7), rgb(167 139 250 / 0.3) 50%, rgb(244 140 160 / 0.7));
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@utility link-underline {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.15em;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s var(--ease-expo);
+  }
+
+  &:hover::after,
+  &:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Light that traces the edge of a glass card near the pointer. */
+.glass-edge {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgb(var(--tone, 167 139 250) / 0.95), transparent 65%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* ------------------------------------------------------------------
+   SMOOTH CARD INTERACTION
+------------------------------------------------------------------- */
+
+/* The glow glides to the pointer instead of jumping. */
+.glass-track {
+  transition:
+    --sx 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    --sy 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Cards that rise gently on hover. Slow, soft easing in both directions. */
+.glass-lift {
+  transition:
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.6s ease,
+    box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    --sx 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    --sy 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.glass-lift:hover,
+.glass-lift:focus-within {
+  transform: translateY(-5px);
+}
+
+.glass.glass-lift:hover,
+.glass.glass-lift:focus-within {
+  border-color: rgb(var(--tone, 167 139 250) / 0.38);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 34px 56px -30px rgb(0 0 0 / 0.75),
+    0 0 60px -24px rgb(var(--tone, 167 139 250) / 0.4);
+}
+
+/*
+ * Softening the other cards while one is hovered.
+ * Done with an overlay, NOT with opacity: reducing a card's opacity switches off
+ * its frosted blur, which made cards "snap" from clear to frosted on hover.
+ * Put "dim-group" on the list and "dim-item" on each item.
+ */
+.dim-item {
+  position: relative;
+}
+
+.dim-item::after {
+  content: "";
+  position: absolute;
+  inset: var(--dim-top, 0px) 0 0 0;
+  z-index: 5;
+  border-radius: var(--dim-radius, 1.5rem);
+  background: rgb(8 10 42 / 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) and (min-width: 768px) {
+  .dim-group:hover .dim-item:not(:hover):not(:focus-within)::after {
+    opacity: 1;
+  }
+}
+
+/* Sections that use bg-ink-2 become translucent glass over the ambient background. */
+section.bg-ink-2,
+footer.bg-ink-2 {
+  background-color: color-mix(in oklab, var(--color-ink-2) 45%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* ------------------------------------------------------------------
+   MOTION HELPERS
+------------------------------------------------------------------- */
+@keyframes sv-drift-a {
+  to {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+}
+@keyframes sv-drift-b {
+  to {
+    transform: translate3d(-8%, 5%, 0) scale(1.1);
+  }
+}
+@keyframes sv-drift-c {
+  to {
+    transform: translate3d(5%, -7%, 0) scale(1.06);
+  }
+}
+@keyframes sv-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes sv-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+.drift-a {
+  animation: sv-drift-a 34s ease-in-out infinite alternate;
+}
+.drift-b {
+  animation: sv-drift-b 40s ease-in-out infinite alternate;
+}
+.drift-c {
+  animation: sv-drift-c 46s ease-in-out infinite alternate;
+}
+.spin-slow {
+  animation: sv-spin 80s linear infinite;
+}
+.shimmer {
+  animation: sv-shimmer 2.2s ease-in-out infinite;
+}
+
+/* Loader letters: outline first, then the gradient fills in. */
+.loader-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(243 240 247 / 0.4);
+}
+
+/* ------------------------------------------------------------------
+   STATE HOOKS
+------------------------------------------------------------------- */
+html[data-loader="skip"] [data-loader-root] {
+  display: none !important;
+}
+
+/* Custom cursor replaces the system cursor everywhere except text fields. */
+html[data-cursor="on"] *:not(input):not(textarea):not(select) {
+  cursor: none;
+}
+
+/* ------------------------------------------------------------------
+   ACCESSIBILITY FALLBACKS
+------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  .glass,
+  .glass-strong {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--color-ink-3);
+  }
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-strong {
+    background: var(--color-ink-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

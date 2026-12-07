@@ -1,0 +1,62 @@
+"use client";
+
+import { MotionConfig } from "motion/react";
+import { usePathname } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+import { AmbientBackground } from "@/components/layout/AmbientBackground";
+import { Cursor } from "@/components/layout/Cursor";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { TransitionProvider } from "@/components/layout/TransitionProvider";
+import { Loader } from "@/components/loader/Loader";
+import { markSiteReady } from "@/hooks/useSiteReady";
+
+interface SiteShellProps {
+  children: ReactNode;
+  /** True when the whole site is in maintenance mode: no header, footer or loader. */
+  bare?: boolean;
+}
+
+/** Wraps every page with the backdrop, loader, header, cursor, page transitions and footer. */
+export function SiteShell({ children, bare = false }: SiteShellProps) {
+  const pathname = usePathname();
+  const isBare = bare || pathname.replace(/\/+$/, "") === "/maintenance";
+
+  useEffect(() => {
+    if (isBare) {
+      markSiteReady();
+      return;
+    }
+    // Safety net: never leave page animations waiting.
+    const timer = window.setTimeout(markSiteReady, 6000);
+    return () => window.clearTimeout(timer);
+  }, [isBare]);
+
+  if (isBare) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <AmbientBackground />
+        {children}
+      </MotionConfig>
+    );
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <AmbientBackground />
+      <TransitionProvider>
+        <SkipLink />
+        <ScrollProgress />
+        <Loader />
+        <Cursor />
+        <Header />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <Footer />
+      </TransitionProvider>
+    </MotionConfig>
+  );
+}

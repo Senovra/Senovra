@@ -1,0 +1,71 @@
+/**
+ * Core company details. These feed the header, footer, contact page,
+ * SEO metadata and structured data, so they only need changing here.
+ */
+export const siteConfig = {
+  name: "Senovra",
+  tagline: "Your Vision. Perfected.",
+  /** Public address of the live site, no trailing slash. */
+  url: "https://www.senovra.com",
+  homeTitle: "Senovra | Custom Websites, Web Applications & Software",
+  description:
+    "Senovra builds custom websites, web applications and business software, and maintains them after launch.",
+  keywords: [
+    "web development Sri Lanka",
+    "custom website development",
+    "web application development",
+    "custom software development",
+    "UI/UX design",
+    "e-commerce development",
+    "website maintenance plans",
+    "Senovra",
+  ],
+  foundingYear: 2024,
+  locale: "en-GB",
+  ogLocale: "en_GB",
+  themeColor: "#080a2a",
+
+  /** General enquiries: new websites, new maintenance plans, proposals. */
+  email: "info@senovra.com",
+  /** Support: issues with websites we built, maintenance, legal matters. */
+  supportEmail: "support@senovra.com",
+  phone: "+94 70 583 1194",
+  phoneHref: "+94705831194",
+  address: {
+    locality: "Colombo",
+    country: "Sri Lanka",
+    countryCode: "LK",
+  },
+
+  social: {
+    linkedin: "https://www.linkedin.com/company/senovra/",
+    instagram: "https://www.instagram.com/bysenovra/",
+  },
+
+  /**
+   * The opening animation.
+   * oncePerSession: true  = plays on a visitor's first page only (recommended).
+   * oncePerSession: false = plays on every full page load.
+   * While you are developing (npm run dev) it always plays on every reload.
+   */
+  loader: {
+    oncePerSession: true,
+  },
+
+  /**
+   * Contact form (free Web3Forms plan).
+   * Paste your Web3Forms access key between the quotes. The key is designed
+   * to be public. While it is empty, the form offers an email link instead.
+   */
+  contactForm: {
+    accessKey: "919e4e09-e058-4481-b7c2-eecf1bb1516a",
+    endpoint: "https://api.web3forms.com/submit",
+  },
+
+  verification: {
+    google: "",
+    bing: "",
+  },
+} as const;
+
+export type SiteConfig = typeof siteConfig;

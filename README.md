@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Senovra website (v2)
 
-## Getting Started
+Next.js (static export), TypeScript, Tailwind CSS and Motion. Hosted on GitHub Pages.
 
-First, run the development server:
+## Run it
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```powershell
+npm run dev        # development server at http://localhost:3000
+npm run build      # production build into the "out" folder
+npx serve out      # preview the production build locally
+npm run check:assets   # list which Cloudinary slots are filled
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## The files you edit
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What you want to change | File |
+| --- | --- |
+| Turn maintenance mode on or off | `src/config/maintenance.ts` |
+| Paste Cloudinary image and video links | `src/config/cloudinary-assets.ts` |
+| Contact details, form key, site URL | `src/config/site.ts` |
+| Menu and footer links | `src/config/navigation.ts` |
+| Wording | `src/content/*.ts` |
+| Project status, technologies, descriptions | `src/content/projects.ts` |
+| Service wording and technologies | `src/content/services.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Maintenance mode
 
-## Learn More
+1. Open `src/config/maintenance.ts` and change `MAINTENANCE_MODE` to `true`.
+2. Commit and push. The site redeploys in about two minutes and every page shows the maintenance screen.
+3. Change it back to `false` and push again when you are done.
 
-To learn more about Next.js, take a look at the following resources:
+You can preview the screen at `/maintenance/` at any time.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding images and videos
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy an asset's URL from Cloudinary and paste it between the quotes of the matching `src: ""` in `cloudinary-assets.ts`. Do not add sizes or effects: the site optimises everything.
 
-## Deploy on Vercel
+To add gallery images for a project, replace its `gallery: emptyGallery("...")` line with your own list:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```ts
+gallery: [
+  { src: "https://res.cloudinary.com/css2xcvk/image/upload/v123/screen-1.png", alt: "GIARA Investments: services page" },
+  { src: "https://res.cloudinary.com/css2xcvk/image/upload/v123/screen-2.png", alt: "GIARA Investments: contact page" },
+],
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Offscript is restricted: leave its gallery empty and do not add a video.
+
+## Contact form
+
+Create a free account at web3forms.com, copy your access key into `contactForm.accessKey` in `src/config/site.ts`. Until then the form offers an email link instead. The key is designed to be public.
+
+## SEO, GEO and AEO
+
+- Structured data (JSON-LD) on every page: Organization, WebSite, Service, FAQ, Breadcrumb, project pages.
+- `robots.txt` explicitly allows major AI crawlers. `sitemap.xml`, `llms.txt` and `llms-full.txt` are generated from the content files.
+- FAQ answers are plain text in the page, so search engines and AI assistants can read them.
+- Update `src/config/site.ts` verification codes after setting up Google Search Console and Bing Webmaster Tools.
+
+## Deployment
+
+Do not push to `senovra.github.io` until launch (Stage 6). The workflow in `.github/workflows/deploy.yml` deploys on push to `main`.
