@@ -7,9 +7,9 @@ export const siteConfig = {
   tagline: "Your Vision. Perfected.",
   /** Public address of the live site, no trailing slash. */
   url: "https://www.senovra.com",
-  homeTitle: "Senovra | Custom Websites, Web Applications & Software",
+  homeTitle: "Senovra",
   description:
-    "Senovra builds custom websites, web applications and business software, and maintains them after launch.",
+    "Senovra builds custom websites, web applications and business software and maintains them after launch.",
   keywords: [
     "web development Sri Lanka",
     "custom website development",
