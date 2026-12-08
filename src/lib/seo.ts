@@ -50,7 +50,10 @@ function socialSource(): { src: string; alt: string; opaque: boolean } | null {
   return found ? { src: found.slot.src, alt: found.slot.alt, opaque: found.opaque } : null;
 }
 
-/** 1200x630 sharing image. The whole picture always fits: nothing is cropped or zoomed. */
+/**
+ * 1200x630 sharing image. The whole picture always fits: nothing is cropped or zoomed.
+ * Requested at the highest automatic quality so link previews stay sharp.
+ */
 export function socialImage(): SocialImage | null {
   const source = socialSource();
   if (!source) return null;
@@ -60,6 +63,7 @@ export function socialImage(): SocialImage | null {
       height: 630,
       crop: "pad",
       format: "jpg",
+      quality: "auto:best",
       background: source.opaque ? "auto:border" : NAVY,
     }),
     width: 1200,

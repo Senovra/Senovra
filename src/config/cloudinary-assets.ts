@@ -36,7 +36,7 @@ export const assets: AssetLibrary = {
     alt: "Senovra globe mark",
   },
   // Optional 1200x630 image used when the site is shared on social media.
-  social: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796498815/Senovra_Logo_Official.png", alt: "Senovra: Your Vision. Perfected." },
+  social: { src: "https://res.cloudinary.com/css2xcvk/image/upload/v1796700772/Senovra_Sharing_Image_1200x630.jpg", alt: "Senovra: Your Vision. Perfected." },
 
   /* ---------------- PROJECTS ---------------- */
   projects: {

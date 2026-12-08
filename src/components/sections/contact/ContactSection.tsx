@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { CopyEmail } from "@/components/ui/CopyEmail";
 import { Glass } from "@/components/ui/Glass";
 import { Reveal } from "@/components/ui/Reveal";
+import { SocialIcons } from "@/components/ui/SocialIcons";
 import { ctaContent } from "@/content/home";
 import { siteConfig } from "@/config/site";
 
@@ -34,15 +35,8 @@ export function ContactSection() {
                 </div>
                 <div>
                   <dt className="meta">Elsewhere</dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href={siteConfig.social.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline"
-                    >
-                      LinkedIn
-                    </a>
+                  <dd className="mt-3">
+                    <SocialIcons />
                   </dd>
                 </div>
               </dl>
