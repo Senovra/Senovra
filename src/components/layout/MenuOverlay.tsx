@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { Container } from "@/components/ui/Container";
+import { SocialIcons } from "@/components/ui/SocialIcons";
 import { TransitionLink } from "@/components/ui/TransitionLink";
 import { primaryNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
@@ -155,16 +156,10 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                 <a href={`tel:${siteConfig.phoneHref}`} className="link-underline inline-block text-lg">
                   {siteConfig.phone}
                 </a>
-                <p>
-                  <a
-                    href={siteConfig.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="link-underline inline-block text-lg"
-                  >
-                    LinkedIn
-                  </a>
-                </p>
+              </div>
+              <div className="space-y-3">
+                <p className="meta">Follow</p>
+                <SocialIcons />
               </div>
               <p className="text-gradient w-fit font-medium">{siteConfig.tagline}</p>
             </motion.aside>
