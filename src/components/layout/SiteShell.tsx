@@ -10,6 +10,7 @@ import { Header } from "@/components/layout/Header";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { TransitionProvider } from "@/components/layout/TransitionProvider";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Loader } from "@/components/loader/Loader";
 import { markSiteReady } from "@/hooks/useSiteReady";
 
@@ -19,7 +20,7 @@ interface SiteShellProps {
   bare?: boolean;
 }
 
-/** Wraps every page with the backdrop, loader, header, cursor, page transitions and footer. */
+/** Wraps every page with the backdrop, loader, header, cursor, page transitions, footer and WhatsApp button. */
 export function SiteShell({ children, bare = false }: SiteShellProps) {
   const pathname = usePathname();
   const isBare = bare || pathname.replace(/\/+$/, "") === "/maintenance";
@@ -56,6 +57,7 @@ export function SiteShell({ children, bare = false }: SiteShellProps) {
           {children}
         </main>
         <Footer />
+        <WhatsAppButton />
       </TransitionProvider>
     </MotionConfig>
   );

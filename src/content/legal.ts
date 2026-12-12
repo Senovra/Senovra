@@ -26,7 +26,8 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Information you send us",
       paragraphs: [
-        "If you contact us through the contact form, we receive the details you enter: your name, email address, company (optional), the topic of your enquiry and your message. If you email or call us, we receive the information you share in that communication.",
+        "If you contact us through the contact form or the project planner, we receive the details you enter: your name, email address, company (optional), the topic of your enquiry, your project answers and your message. If you email or call us, we receive the information you share in that communication.",
+        "If you choose to message us on WhatsApp, we receive the messages and details you send in that conversation, including your WhatsApp number.",
       ],
     },
     {
@@ -38,7 +39,8 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Service providers",
       paragraphs: [
-        "Contact form submissions are delivered through a third-party form service, and images and videos on this website are delivered through Cloudinary. These providers process data only as needed to provide their service.",
+        "Contact form and project planner submissions are delivered through a third-party form service, and images and videos on this website are delivered through Cloudinary. These providers process data only as needed to provide their service.",
+        "If you choose to message us on WhatsApp, that conversation is handled by WhatsApp under its own terms and privacy policy.",
       ],
     },
     {

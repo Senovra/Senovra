@@ -7,9 +7,9 @@ export const siteConfig = {
   tagline: "Your Vision. Perfected.",
   /** Public address of the live site, no trailing slash. */
   url: "https://www.senovra.com",
-  homeTitle: "Senovra",
+  homeTitle: "Senovra | Custom Websites, Web Applications & Software",
   description:
-    "Senovra builds custom websites, web applications and business software and maintains them after launch.",
+    "Senovra builds custom websites, web applications and business software, and maintains them after launch.",
   keywords: [
     "web development Sri Lanka",
     "custom website development",
@@ -43,6 +43,17 @@ export const siteConfig = {
   },
 
   /**
+   * WhatsApp chat button and the "Continue on WhatsApp" option in the planner.
+   * number: the full international number with no "+", spaces or dashes
+   *         (94 is Sri Lanka). It must be a number that is on WhatsApp.
+   * enabled: set to false to hide WhatsApp everywhere on the site.
+   */
+  whatsapp: {
+    enabled: true as boolean,
+    number: "94705831194",
+  },
+
+  /**
    * The opening animation.
    * oncePerSession: true  = plays on a visitor's first page only (recommended).
    * oncePerSession: false = plays on every full page load.
@@ -58,7 +69,7 @@ export const siteConfig = {
    * to be public. While it is empty, the form offers an email link instead.
    */
   contactForm: {
-    accessKey: "919e4e09-e058-4481-b7c2-eecf1bb1516a",
+    accessKey: "",
     endpoint: "https://api.web3forms.com/submit",
   },
 
