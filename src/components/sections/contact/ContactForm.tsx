@@ -3,6 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
 import { developmentCategories } from "@/content/development-categories";
 import { contactTopics, resolveEnquiry } from "@/content/pricing";
 import {
@@ -21,6 +22,13 @@ const INITIAL: TextValues = { name: "", email: "", company: "", message: "", bot
 
 const inputClass =
   "w-full border-0 border-b border-line-strong bg-transparent py-3 text-lg text-paper placeholder:text-mute/60 transition-colors focus:border-accent focus-visible:outline-none focus-visible:shadow-[0_1px_0_0_var(--color-accent)] aria-[invalid=true]:border-status-build";
+
+const topicOptions = contactTopics.map((option) => ({ value: option.value as string, label: option.label }));
+
+const categoryOptions = [
+  { value: "", label: "Not sure yet" },
+  ...developmentCategories.map((item) => ({ value: item.id as string, label: item.name })),
+];
 
 interface FieldProps {
   id: string;
@@ -115,39 +123,22 @@ export function ContactForm() {
       )}
 
       <Field id="contact-topic" label="What is this about?">
-        <select
+        <Select
           id="contact-topic"
-          name="topic"
           value={topic}
-          onChange={(event) => setTopicChoice(event.target.value as ContactTopic)}
-          className={`${inputClass} appearance-none`}
-        >
-          {contactTopics.map((option) => (
-            <option key={option.value} value={option.value} className="bg-ink text-paper">
-              {option.label}
-            </option>
-          ))}
-        </select>
+          options={topicOptions}
+          onChange={(value) => setTopicChoice(value as ContactTopic)}
+        />
       </Field>
 
       {topic === "project" && (
         <Field id="contact-category" label="Project category" optional>
-          <select
+          <Select
             id="contact-category"
-            name="category"
             value={category}
-            onChange={(event) => setCategoryChoice(event.target.value)}
-            className={`${inputClass} appearance-none`}
-          >
-            <option value="" className="bg-ink text-paper">
-              Not sure yet
-            </option>
-            {developmentCategories.map((item) => (
-              <option key={item.id} value={item.id} className="bg-ink text-paper">
-                {item.name}
-              </option>
-            ))}
-          </select>
+            options={categoryOptions}
+            onChange={(value) => setCategoryChoice(value)}
+          />
         </Field>
       )}
 
