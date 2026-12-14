@@ -9,6 +9,8 @@ import { siteConfig } from "@/config/site";
 export interface LegalSection {
   title: string;
   paragraphs: string[];
+  /** Shows the legal email card under this section. */
+  showLegalContact?: boolean;
 }
 
 export interface LegalDocument {
@@ -63,6 +65,7 @@ export const privacyPolicy: LegalDocument = {
       paragraphs: [
         `You can ask us to access, correct or delete the personal information we hold about you, or raise any privacy concern, by contacting us at ${siteConfig.legalEmail}.`,
       ],
+      showLegalContact: true,
     },
     {
       title: "Changes to this policy",
@@ -128,6 +131,7 @@ export const termsAndConditions: LegalDocument = {
     {
       title: "Contact",
       paragraphs: [`Questions about these terms, or any legal matter, can be sent to ${siteConfig.legalEmail}.`],
+      showLegalContact: true,
     },
   ],
 };
