@@ -52,10 +52,16 @@ export function contactMailto(payload: Partial<ContactPayload> = {}): string {
 export async function submitContact(payload: ContactPayload): Promise<ContactResult> {
   const { accessKey, endpoint } = siteConfig.contactForm;
 
-  if (!accessKey) {
+  if (!accessKey.trim()) {
+    // Never prints the key. Helps you see whether the version you are looking at has one.
+    console.warn("Senovra contact form: no Web3Forms access key was found in this version of the site.");
+
     return {
       status: "unconfigured",
-      message: `The contact form isn’t switched on yet. Please email us at ${siteConfig.email}.`,
+      message:
+        process.env.NODE_ENV !== "production"
+          ? "No Web3Forms access key found. Paste it into src/config/form-key.ts, save the file, then restart npm run dev."
+          : `The contact form isn’t switched on yet. Please email us at ${siteConfig.email}.`,
     };
   }
 
@@ -72,7 +78,7 @@ export async function submitContact(payload: ContactPayload): Promise<ContactRes
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        access_key: accessKey,
+        access_key: accessKey.trim(),
         subject: payload.enquiry
           ? `${payload.enquiry}: enquiry from ${payload.name.trim()}`
           : `New enquiry from ${payload.name.trim()}: Senovra website`,

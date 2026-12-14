@@ -1,7 +1,10 @@
+import { siteConfig } from "@/config/site";
+
 /**
  * Legal text for the Privacy Policy and Terms & Conditions pages.
  * Written to match what the website actually does. Have it reviewed by a
  * legal adviser before relying on it, and update `updated` when it changes.
+ * Legal enquiries use the address set as legalEmail in src/config/site.ts.
  */
 export interface LegalSection {
   title: string;
@@ -58,7 +61,7 @@ export const privacyPolicy: LegalDocument = {
     {
       title: "Your choices",
       paragraphs: [
-        "You can ask us to access, correct or delete the personal information we hold about you, or raise any privacy concern, by contacting us at support@senovra.com.",
+        `You can ask us to access, correct or delete the personal information we hold about you, or raise any privacy concern, by contacting us at ${siteConfig.legalEmail}.`,
       ],
     },
     {
@@ -124,7 +127,7 @@ export const termsAndConditions: LegalDocument = {
     },
     {
       title: "Contact",
-      paragraphs: ["Questions about these terms, or any legal matter, can be sent to support@senovra.com."],
+      paragraphs: [`Questions about these terms, or any legal matter, can be sent to ${siteConfig.legalEmail}.`],
     },
   ],
 };

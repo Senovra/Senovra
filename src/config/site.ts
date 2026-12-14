@@ -1,3 +1,5 @@
+import { WEB3FORMS_ACCESS_KEY } from "@/config/form-key";
+
 /**
  * Core company details. These feed the header, footer, contact page,
  * SEO metadata and structured data, so they only need changing here.
@@ -20,15 +22,17 @@ export const siteConfig = {
     "website maintenance plans",
     "Senovra",
   ],
-  foundingYear: 2024,
+  foundingYear: 2025,
   locale: "en-GB",
   ogLocale: "en_GB",
   themeColor: "#080a2a",
 
   /** General enquiries: new websites, new maintenance plans, proposals. */
   email: "info@senovra.com",
-  /** Support: issues with websites we built, maintenance, legal matters. */
+  /** Support: issues with websites we built, maintenance. */
   supportEmail: "support@senovra.com",
+  /** Legal matters: used in the Privacy Policy and Terms & Conditions. */
+  legalEmail: "legal@senovra.com",
   phone: "+94 70 583 1194",
   phoneHref: "+94705831194",
   address: {
@@ -65,11 +69,11 @@ export const siteConfig = {
 
   /**
    * Contact form (free Web3Forms plan).
-   * Paste your Web3Forms access key between the quotes. The key is designed
-   * to be public. While it is empty, the form offers an email link instead.
+   * The access key lives in src/config/form-key.ts, so it is never lost
+   * when this file is replaced.
    */
   contactForm: {
-    accessKey: "",
+    accessKey: WEB3FORMS_ACCESS_KEY,
     endpoint: "https://api.web3forms.com/submit",
   },
 

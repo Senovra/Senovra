@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { Principle } from "@/types";
 
 export const aboutHero = {
@@ -64,7 +65,7 @@ export const aboutSections: AboutSection[] = [
     label: "Our journey",
     title: "A development journey, *in progress.*",
     paragraphs: [
-      "Senovra began in 2024. Since then we have delivered websites and software for clients across retail, media, insurance and beauty, and we are currently building corporate platforms for an investment firm and a tea company.",
+      `Senovra began in ${siteConfig.foundingYear}. Since then we have delivered websites and software for clients across retail, media, insurance and beauty, and we are currently building corporate platforms for an investment firm and a tea company.`,
     ],
   },
 ];
@@ -106,7 +107,7 @@ export const commitments: string[] = [
 
 export const atAGlance: Array<{ label: string; value: string }> = [
   { label: "Based in", value: "Colombo, Sri Lanka" },
-  { label: "Founded", value: "2024" },
+  { label: "Founded", value: String(siteConfig.foundingYear) },
   { label: "Focus", value: "Websites, web applications and software" },
   { label: "After launch", value: "Maintenance and ongoing support" },
 ];

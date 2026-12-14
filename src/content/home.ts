@@ -1,3 +1,5 @@
+import { siteConfig } from "@/config/site";
+
 export const heroContent = {
   eyebrow: "Web development & software",
   headline: "Websites, web apps\nand software\n*built to last.*",
@@ -58,7 +60,7 @@ export const storyContent = {
   label: "Our story",
   title: "A development journey, *in progress.*",
   paragraphs: [
-    "Senovra began in 2024 as a web development company focused on doing the work properly. Since then we have delivered websites and software for clients, including a point-of-sale system for duty-free operations in the Maldives, a salon booking platform, a diet recommendation platform, a vehicle insurance platform and a website for a media company.",
+    `Senovra began in ${siteConfig.foundingYear} as a web development company focused on doing the work properly. Since then we have delivered websites and software for clients, including a point-of-sale system for duty-free operations in the Maldives, a salon booking platform, a diet recommendation platform, a vehicle insurance platform and a website for a media company.`,
     "Today we are building a corporate website for Vinds Tea International and a corporate platform for GIARA Investments, and we maintain the systems we have delivered.",
   ],
   cta: "Read the full story",
@@ -80,5 +82,5 @@ export const ctaContent = {
   infoLabel: "New projects & maintenance plans",
   infoNote: "Proposals, quotations and new maintenance plans.",
   supportLabel: "Support for existing websites",
-  supportNote: "Issues with a website we built, maintenance and legal matters.",
+  supportNote: "Issues with a website we built, and maintenance support.",
 };

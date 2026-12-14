@@ -6,6 +6,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TransitionLink } from "@/components/ui/TransitionLink";
+import { siteConfig } from "@/config/site";
 import { storyContent } from "@/content/home";
 import { projectHref, projects } from "@/content/projects";
 
@@ -39,7 +40,7 @@ export function Story() {
 
         <Reveal delay={0.15} className="lg:col-span-5 lg:col-start-8">
           <Glass variant="strong" outline spotlight={false} className="rounded-3xl p-2">
-            <p className="meta px-5 pb-3 pt-5">Since 2024</p>
+            <p className="meta px-5 pb-3 pt-5">Since {siteConfig.foundingYear}</p>
             <ul>
               {projects.map((project) => (
                 <li key={project.slug} className="border-t border-line">
