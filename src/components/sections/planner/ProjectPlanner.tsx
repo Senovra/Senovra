@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState, type ChangeEvent } from "react";
 import { Button } from "@/components/ui/Button";
 import { Glass } from "@/components/ui/Glass";
+import { SuccessPanel } from "@/components/ui/SuccessPanel";
 import { siteConfig } from "@/config/site";
 import {
   featureOptions,
@@ -119,6 +120,7 @@ export function ProjectPlanner() {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [feedback, setFeedback] = useState("");
+  const [sentName, setSentName] = useState("");
 
   const headingRef = useRef<HTMLHeadingElement>(null);
   const interacted = useRef(false);
@@ -199,7 +201,12 @@ export function ProjectPlanner() {
   const back = () => go(Math.max(step - 1, 0), -1);
 
   /* ---------- choices ---------- */
-  const toggleMulti = (list: string[], setList: (value: string[]) => void, option: PlannerOption, all: PlannerOption[]) => {
+  const toggleMulti = (
+    list: string[],
+    setList: (value: string[]) => void,
+    option: PlannerOption,
+    all: PlannerOption[],
+  ) => {
     if (list.includes(option.id)) {
       setList(list.filter((id) => id !== option.id));
       return;
@@ -220,16 +227,17 @@ export function ProjectPlanner() {
   const sendByForm = async () => {
     if (status === "sending") return;
     if (!EMAIL_PATTERN.test(details.email.trim())) {
-      setErrors({ email: "Add your email address so we can reply." });
       go(DETAILS_STEP, -1);
       setErrors({ email: "Add your email address so we can reply." });
       return;
     }
     setStatus("sending");
     setFeedback("");
+    const firstName = details.name.trim().split(" ")[0];
     const result = await submitContact(buildPayload());
     setStatus(result.status);
     setFeedback(result.message);
+    if (result.status === "success") setSentName(firstName);
   };
 
   const sendByWhatsApp = () => {
@@ -248,29 +256,26 @@ export function ProjectPlanner() {
     setErrors({});
     setStatus("idle");
     setFeedback("");
+    setSentName("");
   };
 
   const optionalStep = step >= 1 && step <= 3;
   const nothingChosen =
     (step === 1 && features.length === 0) || (step === 2 && have.length === 0) || (step === 3 && !timing);
-  const nextLabel = step === DETAILS_STEP - 0 && step === DETAILS_STEP ? "Review" : optionalStep && nothingChosen ? "Skip" : "Continue";
+  const nextLabel = step === DETAILS_STEP ? "Review" : optionalStep && nothingChosen ? "Skip" : "Continue";
 
   const showMailFallback = status === "error" || status === "unconfigured";
 
   /* ---------- success ---------- */
   if (status === "success") {
     return (
-      <Glass variant="strong" outline spotlight={false} className="mx-auto max-w-3xl rounded-[2rem] p-8 text-center sm:p-12">
-        <p className="meta text-status-live">Sent</p>
-        <h2 className="display-md mt-4">Thank you, {details.name.trim().split(" ")[0]}.</h2>
-        <p className="lead mx-auto mt-4 max-w-md">
-          Your project summary has been sent to Senovra. We’ll reply to the email address you gave to discuss the next step.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <Button variant="ghost" onClick={reset}>
-            Plan another project
-          </Button>
-        </div>
+      <Glass variant="strong" outline spotlight={false} className="mx-auto max-w-3xl rounded-[2rem] p-8 sm:p-12">
+        <SuccessPanel
+          title={sentName ? `Thank you, ${sentName}.` : "Thank you."}
+          message="Your project summary has been sent to Senovra. We’ll reply to the email address you gave to discuss the next step."
+          actionLabel="Plan another project"
+          onAction={reset}
+        />
       </Glass>
     );
   }
@@ -398,7 +403,13 @@ export function ProjectPlanner() {
             <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
               <label>
                 Leave this field empty
-                <input type="text" tabIndex={-1} autoComplete="off" value={details.botcheck} onChange={updateDetail("botcheck")} />
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={details.botcheck}
+                  onChange={updateDetail("botcheck")}
+                />
               </label>
             </div>
           </div>
@@ -455,7 +466,11 @@ export function ProjectPlanner() {
             <p
               role="status"
               aria-live="polite"
-              className={cn("mt-4 text-sm", status === "error" || status === "unconfigured" ? "text-status-build" : "text-paper/75", !feedback && "sr-only")}
+              className={cn(
+                "mt-4 text-sm",
+                status === "error" || status === "unconfigured" ? "text-status-build" : "text-paper/75",
+                !feedback && "sr-only",
+              )}
             >
               {feedback}
             </p>

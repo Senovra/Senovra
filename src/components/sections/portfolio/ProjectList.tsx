@@ -1,3 +1,4 @@
+import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Container } from "@/components/ui/Container";
 import { Glass } from "@/components/ui/Glass";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -43,7 +44,11 @@ export function ProjectList() {
                     </div>
 
                     <div className="lg:col-span-4">
-                      <div className="overflow-hidden rounded-2xl border border-line transition-transform duration-[900ms] ease-[var(--ease-expo)] lg:group-hover/row:scale-[1.03]">
+                      <BrowserFrame
+                        label={project.name}
+                        compact
+                        className="transition-transform duration-[900ms] ease-[var(--ease-expo)] lg:group-hover/row:scale-[1.03]"
+                      >
                         <MediaImage
                           asset={media.cover}
                           ratio={16 / 10}
@@ -51,7 +56,7 @@ export function ProjectList() {
                           fallbackLabel={project.name}
                           fallbackNote={note}
                         />
-                      </div>
+                      </BrowserFrame>
                     </div>
                   </TransitionLink>
                 </Glass>

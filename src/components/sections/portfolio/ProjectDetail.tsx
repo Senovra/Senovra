@@ -1,3 +1,4 @@
+import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Container } from "@/components/ui/Container";
 import { Glass } from "@/components/ui/Glass";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -36,18 +37,16 @@ export function ProjectDetail({ project }: { project: Project }) {
       <section aria-label="Project preview" className="py-12 sm:py-16">
         <Container>
           <Reveal>
-            <div className="glass gradient-border rounded-3xl p-1.5 sm:p-2">
-              <div className="overflow-hidden rounded-[1.25rem] sm:rounded-[1.5rem]">
-                <MediaImage
-                  asset={media.cover}
-                  ratio={16 / 9}
-                  priority
-                  sizes="(min-width:1600px) 1500px, 100vw"
-                  fallbackLabel={project.name}
-                  fallbackNote={note}
-                />
-              </div>
-            </div>
+            <BrowserFrame label={project.name}>
+              <MediaImage
+                asset={media.cover}
+                ratio={16 / 9}
+                priority
+                sizes="(min-width:1600px) 1500px, 100vw"
+                fallbackLabel={project.name}
+                fallbackNote={note}
+              />
+            </BrowserFrame>
           </Reveal>
         </Container>
       </section>
@@ -148,11 +147,9 @@ export function ProjectDetail({ project }: { project: Project }) {
                 {gallery.map((item, index) => (
                   <li key={item.src + index}>
                     <Reveal delay={(index % 2) * 0.08}>
-                      <div className="glass gradient-border rounded-2xl p-1.5">
-                        <div className="overflow-hidden rounded-xl">
-                          <MediaImage asset={item} ratio={16 / 10} sizes="(min-width:768px) 50vw, 100vw" />
-                        </div>
-                      </div>
+                      <BrowserFrame label={project.name} compact>
+                        <MediaImage asset={item} ratio={16 / 10} sizes="(min-width:768px) 50vw, 100vw" />
+                      </BrowserFrame>
                     </Reveal>
                   </li>
                 ))}

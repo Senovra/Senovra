@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MetaLabel } from "@/components/ui/MetaLabel";
 import { Reveal } from "@/components/ui/Reveal";
+import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { SplitHeading } from "@/components/ui/SplitHeading";
 import { services } from "@/content/services";
 
@@ -19,6 +20,9 @@ export function ServiceChapters() {
           <Container className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="lg:sticky lg:top-32">
+                <span className="icon-host glass mb-6 inline-flex size-14 items-center justify-center rounded-2xl text-accent">
+                  <ServiceIcon slug={service.slug} className="size-7" />
+                </span>
                 <Reveal variant="fade">
                   <MetaLabel>{service.index} / Service</MetaLabel>
                 </Reveal>

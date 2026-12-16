@@ -21,7 +21,7 @@ function WhatsAppGlyph() {
 /**
  * A round WhatsApp button fixed to the bottom-right corner. It opens WhatsApp
  * with a ready-typed message that depends on the page. On a computer it widens
- * on hover to show its label.
+ * on hover to show its label. On phones it sits above the bottom navigation bar.
  */
 export function WhatsAppButton() {
   const pathname = usePathname();
@@ -38,7 +38,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with Senovra on WhatsApp (opens in a new tab)"
       data-cursor="Chat"
-      className="group glass fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 z-[55] flex items-center rounded-full p-1 sm:right-6"
+      className="group glass fixed bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+5rem)] right-4 z-[55] flex items-center rounded-full p-1 sm:right-6 lg:bottom-[max(1.25rem,env(safe-area-inset-bottom))]"
       initial={{ opacity: 0, y: 24, scale: 0.9 }}
       animate={ready ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 24, scale: 0.9 }}
       transition={{ duration: 0.7, ease: EASE_OUT, delay: 0.4 }}

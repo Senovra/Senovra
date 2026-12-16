@@ -1,0 +1,36 @@
+/*
+ * Service icons draw themselves on hover or keyboard focus.
+ * Each icon's shapes are <path> elements with pathLength="1", so one dash
+ * covers the whole line and sliding the offset "draws" it.
+ * Put class "icon-host" on any element that should trigger the drawing.
+ */
+@keyframes sv-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.icon-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.icon-host:is(:hover, :focus-within) .icon-draw path {
+  animation: sv-draw 1s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.icon-host:is(:hover, :focus-within) .icon-draw path:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.icon-host:is(:hover, :focus-within) .icon-draw path:nth-child(3) {
+  animation-delay: 0.16s;
+}
+.icon-host:is(:hover, :focus-within) .icon-draw path:nth-child(4) {
+  animation-delay: 0.24s;
+}
+.icon-host:is(:hover, :focus-within) .icon-draw path:nth-child(5) {
+  animation-delay: 0.32s;
+}

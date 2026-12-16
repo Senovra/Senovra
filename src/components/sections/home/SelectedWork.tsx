@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
+import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { MediaImage } from "@/components/ui/MediaImage";
@@ -35,21 +36,20 @@ function ProjectPanel({ project, stacked = false }: { project: Project; stacked?
       className="group flex h-full flex-col gap-5"
     >
       <div className={stacked ? "" : "min-h-0 flex-1"}>
-        <div className="glass gradient-border h-full rounded-3xl p-1.5">
-          <div className="h-full overflow-hidden rounded-[1.25rem]">
+        <BrowserFrame label={project.name} fill={!stacked}>
+          <div className="h-full overflow-hidden">
             <div className="h-full transition-transform duration-[1200ms] ease-[var(--ease-expo)] group-hover:scale-[1.04]">
               <MediaImage
                 asset={media.cover}
                 sizes={stacked ? "100vw" : "66vw"}
                 ratio={stacked ? 16 / 10 : undefined}
-                cropRatio={stacked ? 16 / 10 : 1.7}
                 className={stacked ? undefined : "h-full"}
                 fallbackLabel={project.name}
                 fallbackNote={fallbackNoteFor(project)}
               />
             </div>
           </div>
-        </div>
+        </BrowserFrame>
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-4 px-1">

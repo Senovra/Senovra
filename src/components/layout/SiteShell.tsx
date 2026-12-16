@@ -7,6 +7,7 @@ import { AmbientBackground } from "@/components/layout/AmbientBackground";
 import { Cursor } from "@/components/layout/Cursor";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MobileDock } from "@/components/layout/MobileDock";
 import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { TransitionProvider } from "@/components/layout/TransitionProvider";
@@ -20,7 +21,7 @@ interface SiteShellProps {
   bare?: boolean;
 }
 
-/** Wraps every page with the backdrop, loader, header, cursor, page transitions, footer and WhatsApp button. */
+/** Wraps every page with the backdrop, loader, header, cursor, page transitions, footer, phone bar and WhatsApp button. */
 export function SiteShell({ children, bare = false }: SiteShellProps) {
   const pathname = usePathname();
   const isBare = bare || pathname.replace(/\/+$/, "") === "/maintenance";
@@ -57,6 +58,9 @@ export function SiteShell({ children, bare = false }: SiteShellProps) {
           {children}
         </main>
         <Footer />
+        {/* Space so the phone bar never covers the end of the page. */}
+        <div aria-hidden="true" className="h-24 lg:hidden" />
+        <MobileDock />
         <WhatsAppButton />
       </TransitionProvider>
     </MotionConfig>

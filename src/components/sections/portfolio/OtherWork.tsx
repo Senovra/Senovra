@@ -1,3 +1,4 @@
+import { BrowserFrame } from "@/components/ui/BrowserFrame";
 import { Container } from "@/components/ui/Container";
 import { MediaImage } from "@/components/ui/MediaImage";
 import { Reveal } from "@/components/ui/Reveal";
@@ -21,13 +22,14 @@ export function OtherWork() {
             <li key={project.slug}>
               <Reveal delay={(index % 3) * 0.08}>
                 <article>
-                  <MediaImage
-                    asset={getProjectMedia(project.slug).cover}
-                    ratio={4 / 3}
-                    sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
-                    position="center top"
-                    fallbackLabel={project.name}
-                  />
+                  <BrowserFrame label={project.name} compact>
+                    <MediaImage
+                      asset={getProjectMedia(project.slug).cover}
+                      ratio={4 / 3}
+                      sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                      fallbackLabel={project.name}
+                    />
+                  </BrowserFrame>
                   <div className="mt-5 flex items-start justify-between gap-4">
                     <div>
                       <h3 className="display-sm">{project.name}</h3>

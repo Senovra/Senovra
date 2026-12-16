@@ -4,6 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
+import { SuccessPanel } from "@/components/ui/SuccessPanel";
 import { developmentCategories } from "@/content/development-categories";
 import { contactTopics, resolveEnquiry } from "@/content/pricing";
 import {
@@ -66,6 +67,7 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({});
   const [state, setState] = useState<FormState>("idle");
   const [feedback, setFeedback] = useState("");
+  const [sentName, setSentName] = useState("");
 
   const enquiry = dismissed ? null : selected;
   const topic: ContactTopic = topicChoice ?? enquiry?.topic ?? "project";
@@ -95,13 +97,31 @@ export function ContactForm() {
 
     setState("sending");
     setFeedback("");
+    const firstName = values.name.trim().split(" ")[0];
     const result = await submitContact(payload);
     setState(result.status);
     setFeedback(result.message);
-    if (result.status === "success") setValues(INITIAL);
+    if (result.status === "success") {
+      setSentName(firstName);
+      setValues(INITIAL);
+    }
   };
 
   const showMailFallback = state === "error" || state === "unconfigured";
+
+  if (state === "success") {
+    return (
+      <SuccessPanel
+        title={sentName ? `Thank you, ${sentName}.` : "Thank you."}
+        message="Your message has been sent. We’ll reply to the email address you gave."
+        actionLabel="Send another message"
+        onAction={() => {
+          setState("idle");
+          setFeedback("");
+        }}
+      />
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} noValidate className="relative space-y-8" aria-label="Contact form">
@@ -235,7 +255,7 @@ export function ContactForm() {
       <p
         role="status"
         aria-live="polite"
-        className={state === "success" ? "text-status-live" : feedback ? "text-paper/80" : "sr-only"}
+        className={feedback ? "text-paper/80" : "sr-only"}
       >
         {feedback}
       </p>
