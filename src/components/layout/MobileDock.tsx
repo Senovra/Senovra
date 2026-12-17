@@ -83,9 +83,9 @@ const items: Array<{ label: string; href: string; icon: ReactNode }> = [
 ];
 
 /**
- * A floating glass navigation bar for phones and tablets (hidden on laptops and
- * larger, where the header has the links). It slides away while someone is
- * typing in a form, so it never covers the keyboard.
+ * A floating frosted-glass navigation bar for phones and tablets (hidden on
+ * laptops and larger, where the header has the links). It slides away while
+ * someone is typing in a form, so it never covers the keyboard.
  */
 export function MobileDock() {
   const pathname = usePathname();
@@ -122,11 +122,16 @@ export function MobileDock() {
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-[56] flex justify-center px-3 lg:hidden">
       <motion.nav
         aria-label="Quick navigation"
-        className="glass-strong pointer-events-auto w-full max-w-md rounded-full p-1.5"
+        className="pointer-events-auto relative w-full max-w-md rounded-full border border-white/20 bg-[linear-gradient(150deg,rgba(255,255,255,0.16),rgba(255,255,255,0.04))] p-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.35),inset_0_-1px_0_rgba(255,255,255,0.06),0_24px_44px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-[1.8]"
         initial={{ y: "160%" }}
         animate={{ y: visible ? "0%" : "160%" }}
         transition={{ duration: 0.6, ease: EASE_OUT }}
       >
+        {/* Bright top edge, like light catching the glass. */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent"
+        />
         <ul className="grid grid-cols-5">
           {items.map((item) => {
             const active = isActive(item.href);
@@ -141,7 +146,7 @@ export function MobileDock() {
                   {active && (
                     <motion.span
                       layoutId="dock-pill"
-                      className="absolute inset-0 -z-10 rounded-full bg-white/12"
+                      className="absolute inset-0 -z-10 rounded-full border border-white/30 bg-[linear-gradient(160deg,rgba(255,255,255,0.28),rgba(255,255,255,0.08))] shadow-[inset_0_1px_0_rgba(255,255,255,0.5),0_8px_18px_-8px_rgba(242,184,114,0.55)]"
                       transition={{ type: "spring", stiffness: 380, damping: 32 }}
                     />
                   )}

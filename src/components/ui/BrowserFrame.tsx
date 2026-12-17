@@ -36,7 +36,7 @@ export function BrowserFrame({ label, children, fill = false, compact = false, c
   return (
     <div
       className={cn(
-        "glass gradient-border",
+        "glass gradient-border min-w-0",
         compact ? "rounded-2xl p-1" : "rounded-3xl p-1.5",
         fill && "h-full",
         className,
@@ -44,7 +44,7 @@ export function BrowserFrame({ label, children, fill = false, compact = false, c
     >
       <div
         className={cn(
-          "flex flex-col overflow-hidden border border-white/10 bg-ink/50",
+          "flex min-w-0 flex-col overflow-hidden border border-white/10 bg-ink/50",
           compact ? "rounded-xl" : "rounded-[1.25rem]",
           fill && "h-full",
         )}
@@ -52,18 +52,18 @@ export function BrowserFrame({ label, children, fill = false, compact = false, c
         <div
           aria-hidden="true"
           className={cn(
-            "flex items-center gap-3 border-b border-white/10 bg-white/[0.04]",
+            "flex min-w-0 items-center gap-3 overflow-hidden border-b border-white/10 bg-white/[0.04]",
             compact ? "px-3 py-2" : "px-4 py-2.5",
           )}
         >
-          <span className="flex gap-1.5">
+          <span className="flex shrink-0 gap-1.5">
             <span className="size-2 rounded-full bg-rose/80" />
             <span className="size-2 rounded-full bg-gold/80" />
             <span className="size-2 rounded-full bg-teal/80" />
           </span>
-          <span className="mx-auto flex min-w-0 max-w-[70%] items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-mute">
+          <span className="mx-auto flex min-w-0 max-w-[70%] items-center gap-2 overflow-hidden rounded-full bg-white/[0.06] px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-mute">
             <GlobeIcon />
-            <span className="truncate">{label}</span>
+            <span className="min-w-0 truncate">{label}</span>
           </span>
           <span className="w-9 shrink-0" />
         </div>

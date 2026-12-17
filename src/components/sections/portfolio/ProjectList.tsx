@@ -25,11 +25,11 @@ export function ProjectList() {
                     href={projectHref(project)}
                     label={project.name}
                     data-cursor="View"
-                    className="grid gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
+                    className="grid grid-cols-1 gap-6 p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:p-10"
                   >
                     <span className="meta lg:col-span-1">{project.index}</span>
 
-                    <div className="lg:col-span-7">
+                    <div className="min-w-0 lg:col-span-7">
                       {project.flagship && (
                         <MetaLabel dot className="mb-4">
                           Flagship project
@@ -43,7 +43,7 @@ export function ProjectList() {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-4">
+                    <div className="min-w-0 lg:col-span-4">
                       <BrowserFrame
                         label={project.name}
                         compact

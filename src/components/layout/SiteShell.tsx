@@ -21,10 +21,14 @@ interface SiteShellProps {
   bare?: boolean;
 }
 
+/** Pages that use the plain backdrop only: no header, footer, loader, phone bar or WhatsApp button. */
+const BARE_PAGES = ["/maintenance", "/start"];
+
 /** Wraps every page with the backdrop, loader, header, cursor, page transitions, footer, phone bar and WhatsApp button. */
 export function SiteShell({ children, bare = false }: SiteShellProps) {
   const pathname = usePathname();
-  const isBare = bare || pathname.replace(/\/+$/, "") === "/maintenance";
+  const clean = pathname.replace(/\/+$/, "") || "/";
+  const isBare = bare || BARE_PAGES.includes(clean);
 
   useEffect(() => {
     if (isBare) {

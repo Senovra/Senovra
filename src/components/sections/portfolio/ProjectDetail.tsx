@@ -54,23 +54,23 @@ export function ProjectDetail({ project }: { project: Project }) {
       <section aria-label="Project details" className="pb-12">
         <Container>
           <Glass spotlight={false} className="rounded-2xl p-6 sm:p-8">
-            <dl className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              <div>
+            <dl className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="min-w-0">
                 <dt className="meta">Status</dt>
                 <dd className="mt-2">{STATUS_META[project.status].label}</dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="meta">Category</dt>
                 <dd className="mt-2">{project.category}</dd>
               </div>
               {!project.restricted && (
-                <div>
+                <div className="min-w-0">
                   <dt className="meta">Services</dt>
                   <dd className="mt-2">{serviceNames}</dd>
                 </div>
               )}
               {!project.restricted && project.technologies.length > 0 && (
-                <div>
+                <div className="min-w-0">
                   <dt className="meta">Technologies</dt>
                   <dd className="mt-2">{project.technologies.join(", ")}</dd>
                 </div>
@@ -81,11 +81,11 @@ export function ProjectDetail({ project }: { project: Project }) {
       </section>
 
       <section aria-label="Project overview" className="py-16 sm:py-24">
-        <Container className="grid gap-10 lg:grid-cols-12">
+        <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <Reveal variant="fade" className="lg:col-span-3">
             <MetaLabel>Overview</MetaLabel>
           </Reveal>
-          <div className="space-y-6 lg:col-span-8">
+          <div className="min-w-0 space-y-6 lg:col-span-8">
             {project.description.map((paragraph, index) => (
               <Reveal key={paragraph} delay={index * 0.08}>
                 <p className={index === 0 ? "display-sm font-normal text-paper/90" : "lead"}>{paragraph}</p>
@@ -97,11 +97,11 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {project.sections?.map((section) => (
         <section key={section.title} aria-label={section.title} className="border-t border-line py-14 sm:py-20">
-          <Container className="grid gap-10 lg:grid-cols-12">
+          <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal variant="fade" className="lg:col-span-3">
               <MetaLabel>{section.title}</MetaLabel>
             </Reveal>
-            <div className="space-y-5 lg:col-span-8">
+            <div className="min-w-0 space-y-5 lg:col-span-8">
               {section.paragraphs.map((paragraph, index) => (
                 <Reveal key={paragraph} delay={index * 0.08}>
                   <p className="lead">{paragraph}</p>
@@ -114,13 +114,13 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       {!project.restricted && project.scope && project.scope.length > 0 && (
         <section aria-label="What we built" className="border-t border-line py-14 sm:py-20">
-          <Container className="grid gap-10 lg:grid-cols-12">
+          <Container className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <Reveal variant="fade" className="lg:col-span-3">
               <MetaLabel>What we built</MetaLabel>
             </Reveal>
-            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+            <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
               {project.scope.map((item, index) => (
-                <li key={item.title}>
+                <li key={item.title} className="min-w-0">
                   <Reveal delay={index * 0.06} className="h-full">
                     <Glass className="h-full rounded-2xl p-6">
                       <h3 className="display-sm">{item.title}</h3>
@@ -143,9 +143,9 @@ export function ProjectDetail({ project }: { project: Project }) {
               </Reveal>
             )}
             {gallery.length > 0 && (
-              <ul className="grid gap-6 md:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-6 md:grid-cols-2">
                 {gallery.map((item, index) => (
-                  <li key={item.src + index}>
+                  <li key={item.src + index} className="min-w-0">
                     <Reveal delay={(index % 2) * 0.08}>
                       <BrowserFrame label={project.name} compact>
                         <MediaImage asset={item} ratio={16 / 10} sizes="(min-width:768px) 50vw, 100vw" />

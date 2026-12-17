@@ -17,9 +17,9 @@ export function OtherWork() {
           title="Also *delivered.*"
           intro="Further platforms designed, built and delivered by Senovra."
         />
-        <ul className="mt-16 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-16 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {otherProjects.map((project, index) => (
-            <li key={project.slug}>
+            <li key={project.slug} className="min-w-0">
               <Reveal delay={(index % 3) * 0.08}>
                 <article>
                   <BrowserFrame label={project.name} compact>
